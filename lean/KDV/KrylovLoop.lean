@@ -4,7 +4,7 @@ import KDV.KrylovStep
 # The Krylov loop: shrinking and termination
 
 Fix an admissible `X` with adapted coordinates and put the stacked pencil `M_X = x M₁ + y M₂` in Kronecker form
-`U M_i V = A_i ⊕ (⊕ L_ε) ⊕ 0` (premise `H_KCF`).
+`U M_i V = A_i ⊕ (⊕ L_ε) ⊕ 0` (`H_KCF`).
 
 * `shrink`: if the injective part has `b ≥ 1` columns, then generically `x A₁ + y A₂` is injective, so every
   Krylov vector has zero injective coordinates and lies in `X' = E₁ V (non-injective coordinates)`, of dimension

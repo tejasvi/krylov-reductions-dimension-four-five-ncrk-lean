@@ -3,38 +3,47 @@
 Paper: Tejasvi Singh Tomar, *Krylov Reductions, an Upper Bound Below 8/5 for 4-Dimensional Matrix Spaces, Bilinear
 Syzygies, and Dimension-Five Non-Commutative Rank Bounds* (2026), Zenodo 10.5281/zenodo.25482901, aiXiv 2612.08208.
 
-All theorems below depend only on `propext`, `Classical.choice` and `Quot.sound` (`lean/audit/AxiomsKDV.lean`).
-"Premises" lists the named premises taken as hypotheses; the only one is `H_KCF` (`lean/KDV/Spec4.lean`), the
-consequence of the Kronecker canonical form of a matrix pencil [Gan59, Ch. XII] used in the paper.
+All theorems below depend only on `propext`, `Classical.choice` and `Quot.sound` (`lean/audit/AxiomsKDV.lean`), and
+none takes a hypothesis: there is no named premise. Each theorem is checked against its statement in
+`lean/audit/AxiomsKDV.lean`.
+
+## 0. The Kronecker reduction of the singular part of a matrix pencil
+
+| Result | Lean statement | Lean theorem |
+|---|---|---|
+| Over every infinite field, a pencil `x M₁ + y M₂` is strictly equivalent to `diag(A, ⊕ᵢ L_{εᵢ}, 0)` with `x₀ A₁ + y₀ A₂` of full column rank for some `x₀, y₀` and `εᵢ ≥ 1` [Gan59, Ch. XII] | `H_KCF'` (`SpecK.lean`) | `KDV.kcf_inf` |
+| The same over algebraically closed fields: the form used by the paper | `H_KCF` (`Spec4.lean`) | `KDV.kcf` |
+
+The statement is false over finite fields (for example the diagonal pencil of the `q + 1` linear forms over `F_q`).
+The proof follows the reduction of the singular part in [Gan59, Ch. XII] via block-Toeplitz matrices whose
+kernels are the polynomial kernel vectors of each degree (`toep`, `SpecK.lean`): a kernel vector of minimal degree
+`ε ≥ 1` splits off `L_ε` (`stmt_kcf_min`, `stmt_kcf_split`); a pencil without polynomial kernel vectors has full column
+rank at some point (`stmt_kcf_gen`, the only step that uses that the field is infinite).
 
 ## 1. Main results
 
-| Paper | Lean statement | Lean theorem | Premises |
-|---|---|---|---|
-| Theorem 1.1(1): `ncrk_F(L) = ncrk(L) ≤ (259/162) r` for `dim_F(L) ≤ 4`, every field | `stmt_thm_alpha4` | `KDV.thm_alpha4` | `H_KCF` |
-| Theorem 1.1(1), consequences: `3/2 ≤ α_F(4) ≤ 259/162`, `M_{F,4}(5t) ≤ 8t − 1` (`t ≥ 1`) | `stmt_thm_alpha4_cons` | `KDV.thm_alpha4_cons` | `H_KCF` |
-| Theorem 1.1(2) at `r ≤ 6`, `r = 8`, `r = 10`: `M_{F,4}(r) = ⌊3r/2⌋` | `stmt_thm_alpha4_exact_part` | `KDV.thm_alpha4_exact_part` | `H_KCF` |
-| Theorem 1.1(2) at `r ∈ {7, 9, 12}`; the comparison with `M(r)` | (`stmt_thm_alpha4_exact`, stated) | — | not formalized |
-| Theorem 1.2 (the three progressions) | (`stmt_thm_syzygy`, stated) | — | not formalized |
-| Theorem 1.3(1): `dim Q(L) ≤ 2` or `dim R(L) ≤ 2` implies `ncrk(L) ≤ (3/2) r` | `stmt_thm_4d_span1` | `KDV.thm_4d_span1` | `H_KCF` |
-| Theorem 1.3(2): `99 d_col(L) + 1782 N ≤ 1237 r`, `99 d_row(L) + 1782 N ≤ 1237 r` | `stmt_thm_4d_span2` | `KDV.thm_4d_span2` | `H_KCF` |
-| Theorem 1.3(2), numerical remark `d_col(L) ≤ (170/99) r` at `N = (97/162) r` | — | — | not formalized |
-| Theorem 1.4(1): `ncrk_F(L) = ncrk(L) ≤ (6385/3564) r` for `dim_F(L) ≤ 5`, every field | `stmt_thm_alpha5` | `KDV.thm_alpha5` | `H_KCF` |
-| Theorem 1.4(1), consequences, and Theorem 1.4(2) | `stmt_thm_alpha5_cons` | `KDV.thm_alpha5_cons` | `H_KCF` |
-
-The statement `stmt_thm_alpha4_exact_part` is in `lean/KDV/Spec7.lean`; the others are in `lean/KDV/Spec.lean`.
-The final remark of Theorem 1.1(1) (`3/2 ≤ α_F(4)`) uses the exactness part of [Tom26c, Theorem 1.4(2)], which is in
-the included MLNC record.
+| Paper | Lean statement | Lean theorem |
+|---|---|---|
+| Theorem 1.1(1): `ncrk_F(L) = ncrk(L) ≤ (259/162) r` for `dim_F(L) ≤ 4`, every field | `stmt_thm_alpha4` | `KDV.thm_alpha4` |
+| Theorem 1.1(1), consequences: `3/2 ≤ α_F(4) ≤ 259/162`, `M_{F,4}(5t) ≤ 8t − 1` (`t ≥ 1`) | `stmt_thm_alpha4_cons` | `KDV.thm_alpha4_cons` |
+| Theorem 1.1(2) at `r ≤ 6`, `r = 8`, `r = 10`: `M_{F,4}(r) = ⌊3r/2⌋` | `stmt_thm_alpha4_exact_part` (`Spec7.lean`) | `KDV.thm_alpha4_exact_part` |
+| Theorem 1.1(2) at `r ∈ {7, 9, 12}`; the comparison with `M(r)` | (`stmt_thm_alpha4_exact`, stated) | not formalized |
+| Theorem 1.2 (the three progressions) | (`stmt_thm_syzygy`, stated) | not formalized |
+| Theorem 1.3(1): `dim Q(L) ≤ 2` or `dim R(L) ≤ 2` implies `ncrk(L) ≤ (3/2) r` | `stmt_thm_4d_span1` | `KDV.thm_4d_span1` |
+| Theorem 1.3(2): `99 d_col(L) + 1782 N ≤ 1237 r`, `99 d_row(L) + 1782 N ≤ 1237 r` | `stmt_thm_4d_span2` | `KDV.thm_4d_span2` |
+| Theorem 1.3(2), remark: `d_col(L), d_row(L) ≤ (170/99) r` at `N = (97/162) r` | `stmt_thm_4d_span2_remark` (`Spec8.lean`) | `KDV.thm_4d_span2_remark` |
+| Theorem 1.4(1): `ncrk_F(L) = ncrk(L) ≤ (6385/3564) r` for `dim_F(L) ≤ 5`, every field | `stmt_thm_alpha5` | `KDV.thm_alpha5` |
+| Theorem 1.4(1), consequences, and Theorem 1.4(2) | `stmt_thm_alpha5_cons` | `KDV.thm_alpha5_cons` |
 
 ## 2. Residual compression and the two-stage Krylov reduction
 
-| Paper | Lean statement | Lean theorem | Premises |
-|---|---|---|---|
-| Lemma 2.1 (residual compression, every `m`) | `stmt_lem_residual` (`Spec2.lean`) | `KDV.lem_residual` | none |
-| Lemma 2.2(2): a compression `(p, q)` of `Q'` with `p + 2q ≤ 2 r_Q − r_{Q_Q}` (standalone `Q'`, `dim ≤ 3`) | `stmt_krylov_comp` (`Spec4.lean`) | `KDV.krylov_comp` | `H_KCF` |
-| Lemma 2.2(3), last assertion: `ncrk(L) ≤ (8/5) r` for `dim_F(L) ≤ 4`, every field | `stmt_eight_fifths` (`Spec4.lean`) | `KDV.eight_fifths` | `H_KCF` |
-| Lemmas 2.2(1)–(3), 2.3(2)–(3) for one stage: the terminal parameters `s, r₁, z₀, r_{Q_Q}`, the compression, `crk(Q₁₂) = s`, `k_t = d_col(R₁) = crk(R₁) ≤ r₁`, the `z₀`-elimination bound and the row-span bound | `stmt_stage` (`Spec6.lean`) | `KDV.krylov_stage` | `H_KCF` |
-| Lemmas 2.2(3) and 2.3(1)–(5) for the two-stage reduction: integer parameters satisfying inequalities (i)–(xvii) of the proof of Theorem 1.1(1) and (i), (ii), (xiii), (xiv) of the proof of Theorem 1.3(2), and `d_col(L) ≤ r + d_col(R)` | `stmt_krylov_params` (`Spec5.lean`) | `KDV.krylov_params` | `H_KCF` |
+| Paper | Lean statement | Lean theorem |
+|---|---|---|
+| Lemma 2.1 (residual compression, every `m`) | `stmt_lem_residual` (`Spec2.lean`) | `KDV.lem_residual` |
+| Lemma 2.2(2): a compression `(p, q)` of `Q'` with `p + 2q ≤ 2 r_Q − r_{Q_Q}` (standalone `Q'`, `dim ≤ 3`) | `stmt_krylov_comp` (`Spec4.lean`) | `KDV.krylov_comp` |
+| Lemma 2.2(3), last assertion: `ncrk(L) ≤ (8/5) r` for `dim_F(L) ≤ 4`, every field | `stmt_eight_fifths` (`Spec4.lean`) | `KDV.eight_fifths` |
+| Lemmas 2.2(1)–(3), 2.3(2)–(3) for one stage: the terminal parameters `s, r₁, z₀, r_{Q_Q}`, the compression, `crk(Q₁₂) = s`, `k_t = d_col(R₁) = crk(R₁) ≤ r₁`, the `z₀`-elimination bound and the row-span bound | `stmt_stage` (`Spec6.lean`) | `KDV.krylov_stage` |
+| Lemmas 2.2(3) and 2.3(1)–(5) for the two-stage reduction: integer parameters satisfying inequalities (i)–(xvii) of the proof of Theorem 1.1(1) and (i), (ii), (xiii), (xiv) of the proof of Theorem 1.3(2), and `d_col(L) ≤ r + d_col(R)` | `stmt_krylov_params` (`Spec5.lean`) | `KDV.krylov_params` |
 
 Lemmas 2.2 and 2.3 are formalized in the form in which the proofs of Theorems 1.1(1) and 1.3(2) use them (the
 parameters and their inequalities), not as the block-matrix normal forms displayed in their statements. The bound
@@ -52,14 +61,19 @@ The weighted sums of the proofs of Theorems 1.1(1), 1.3(2) and 1.4(1), with the 
 | Proposition 3.1 (bilinear syzygy lemma) | not formalized |
 | Theorem 1.2 and Theorem 1.1(2) at `r ∈ {7, 9, 12}` | not formalized |
 
-## 4. Results of [Tom26c] used by the paper
+## 4. [Tom26c, Theorem 1.4]
 
-| [Tom26c] | Lean | Premises |
+| [Tom26c] | Lean statement | Lean theorem |
 |---|---|---|
-| Theorem 1.4(1): `ncrk = crk` in dimension `≤ 2` (over an algebraically closed field) | `H_dim2` (`Spec3.lean`), `KDV.dim2_of_kcf` | `H_KCF` |
-| Theorem 1.4(2), upper bound `ncrk ≤ ⌊3 crk/2⌋` in dimension `≤ 3` | `stmt_dim3_ub` (`Spec3.lean`), `KDV.dim3_ub` | `H_KCF` |
-| Theorem 1.4(3): `d_col, d_row ≤ 3(2 crk − ncrk)` in dimension `≤ 3` | `H_span3` (`Spec3.lean`), `KDV.span3_of_kcf` | `H_KCF` |
-| Lemma 2.1 (field invariance), Lemma 3.1, Theorem 1.4(2) exactness, Theorem 1.1(2) rank values, and the bound `ncrk ≤ 2r − s_2(r)` (recalled in [Tom26c] from its predecessor) | included MLNC record (`lean/MLNC/`) | none |
+| Theorem 1.4(1): `ncrk = crk` in dimension `≤ 2` over every field; `α_F(1) = α_F(2) = 1` | `stmt_p3_dim2` (`SpecP3.lean`) | `KDV.p3_dim2` |
+| — over an algebraically closed field (the form used by the paper) | `H_dim2` (`Spec3.lean`) | `KDV.dim2` |
+| Theorem 1.4(2): `ncrk ≤ ⌊3 crk/2⌋` in dimension `≤ 3` over every field, exact for every `r`; `α_F(3) = 3/2` | `stmt_p3_dim3_full` (`SpecP3D.lean`) | `KDV.p3_dim3_full` |
+| — upper bound over an algebraically closed field | `stmt_dim3_ub` (`Spec3.lean`) | `KDV.dim3_ub` |
+| Theorem 1.4(3): `d_col, d_row ≤ 3(2 crk − ncrk)` in dimension `≤ 3`, over an algebraically closed field | `stmt_p3_span3` (`SpecP3.lean`) | `KDV.p3_span3` |
+| — the same statement (the form used by the paper) | `H_span3` (`Spec3.lean`) | `KDV.span3` |
+| Theorem 1.4(3), sharpness clause | — | not formalized |
+| Theorem 1.4(4): `α_F(4) ≤ 5/3`; `2 − 1/⌈m/2⌉ ≤ α_F(m) ≤ 2 − 1/(3·2^{m−4})` (`m ≥ 4`); `ncrk ≤ 9` at `crk = 6`, `dim ≤ 4` (exact); `X(2, 5)` | `stmt_p3_dim4` (`SpecP3.lean`) | `KDV.p3_dim4` |
+| Lemma 2.1 (field invariance), Lemma 3.1, Theorem 1.4(2) exactness, Theorem 1.1(2) rank values, and the bound `ncrk ≤ 2r − s_2(r)` (recalled in [Tom26c] from its predecessor) | included MLNC record (`lean/MLNC/`) | — |
 
 ## References
 - [Gan59] F. R. Gantmacher, *The Theory of Matrices*, Vol. II, Chelsea, 1959.

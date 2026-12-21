@@ -5,8 +5,10 @@ import KDV
 -/
 
 #print axioms KDV.lem_residual
-#print axioms KDV.dim2_of_kcf
-#print axioms KDV.span3_of_kcf
+#print axioms KDV.kcf_inf
+#print axioms KDV.kcf
+#print axioms KDV.dim2
+#print axioms KDV.span3
 #print axioms KDV.dim3_ub
 #print axioms KDV.krylov_comp
 #print axioms KDV.eight_fifths
@@ -17,21 +19,33 @@ import KDV
 #print axioms KDV.thm_alpha4_exact_part
 #print axioms KDV.thm_4d_span1
 #print axioms KDV.thm_4d_span2
+#print axioms KDV.thm_4d_span2_remark
 #print axioms KDV.thm_alpha5
 #print axioms KDV.thm_alpha5_cons
+#print axioms KDV.p3_dim2
+#print axioms KDV.p3_dim3_full
+#print axioms KDV.p3_span3
+#print axioms KDV.p3_dim4
 
 example : KDV.stmt_lem_residual := KDV.lem_residual
-example (hK : KDV.H_KCF) : KDV.H_dim2 := KDV.dim2_of_kcf hK
-example (hK : KDV.H_KCF) : KDV.H_span3 := KDV.span3_of_kcf hK
-example (hK : KDV.H_KCF) : KDV.stmt_dim3_ub := KDV.dim3_ub hK
-example (hK : KDV.H_KCF) : KDV.stmt_krylov_comp := KDV.krylov_comp hK
-example (hK : KDV.H_KCF) : KDV.stmt_eight_fifths := KDV.eight_fifths hK
-example (hK : KDV.H_KCF) : KDV.stmt_stage := KDV.krylov_stage hK
-example (hK : KDV.H_KCF) : KDV.stmt_krylov_params := KDV.krylov_params hK
-example (hK : KDV.H_KCF) : KDV.stmt_thm_alpha4 := KDV.thm_alpha4 hK
-example (hK : KDV.H_KCF) : KDV.stmt_thm_alpha4_cons := KDV.thm_alpha4_cons hK
-example (hK : KDV.H_KCF) : KDV.stmt_thm_alpha4_exact_part := KDV.thm_alpha4_exact_part hK
-example (hK : KDV.H_KCF) : KDV.stmt_thm_4d_span1 := KDV.thm_4d_span1 hK
-example (hK : KDV.H_KCF) : KDV.stmt_thm_4d_span2 := KDV.thm_4d_span2 hK
-example (hK : KDV.H_KCF) : KDV.stmt_thm_alpha5 := KDV.thm_alpha5 hK
-example (hK : KDV.H_KCF) : KDV.stmt_thm_alpha5_cons := KDV.thm_alpha5_cons hK
+example : KDV.H_KCF' := KDV.kcf_inf
+example : KDV.H_KCF := KDV.kcf
+example : KDV.H_dim2 := KDV.dim2
+example : KDV.H_span3 := KDV.span3
+example : KDV.stmt_dim3_ub := KDV.dim3_ub
+example : KDV.stmt_krylov_comp := KDV.krylov_comp
+example : KDV.stmt_eight_fifths := KDV.eight_fifths
+example : KDV.stmt_stage := KDV.krylov_stage
+example : KDV.stmt_krylov_params := KDV.krylov_params
+example : KDV.stmt_thm_alpha4 := KDV.thm_alpha4
+example : KDV.stmt_thm_alpha4_cons := KDV.thm_alpha4_cons
+example : KDV.stmt_thm_alpha4_exact_part := KDV.thm_alpha4_exact_part
+example : KDV.stmt_thm_4d_span1 := KDV.thm_4d_span1
+example : KDV.stmt_thm_4d_span2 := KDV.thm_4d_span2
+example : KDV.stmt_thm_4d_span2_remark := KDV.thm_4d_span2_remark
+example : KDV.stmt_thm_alpha5 := KDV.thm_alpha5
+example : KDV.stmt_thm_alpha5_cons := KDV.thm_alpha5_cons
+example : KDV.stmt_p3_dim2 := KDV.p3_dim2
+example : KDV.stmt_p3_dim3_full := KDV.p3_dim3_full
+example : KDV.stmt_p3_span3 := KDV.p3_span3
+example : KDV.stmt_p3_dim4 := KDV.p3_dim4

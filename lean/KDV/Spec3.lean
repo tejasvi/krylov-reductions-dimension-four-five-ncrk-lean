@@ -5,8 +5,9 @@ import KDV.Spec
 
 The paper uses [Tom26c, Theorem 1.4(1)–(3)] (the multilinear non-commutative rank paper, Zenodo
 10.5281/zenodo.25458155) as tools. Parts (1) and (3) rest on the Kronecker canonical form of matrix pencils; both are
-stated here and derived from the Kronecker canonical form premise of `KDV.Spec4` (`KDV.dim2_of_kcf`,
-`KDV.span3_of_kcf`). Part (2) (the upper bound `⌊3r/2⌋`) follows from part (1) and Lemma 3.1(2) of that paper.
+stated here and derived from the Kronecker canonical form statement `H_KCF` of `KDV.Spec4`
+(`KDV.dim2`, `KDV.span3`), which is proved (`KDV.kcf`). Part (2) (the upper bound `⌊3r/2⌋`) follows from part (1)
+and Lemma 3.1(2) of that paper.
 -/
 
 namespace KDV

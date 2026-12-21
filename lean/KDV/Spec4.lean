@@ -2,10 +2,10 @@ import KDV.Spec3
 import Mathlib.Data.Matrix.Block
 
 /-!
-# Named premise: the Kronecker canonical form of a matrix pencil; statements for the first Krylov stage
+# The Kronecker canonical form of a matrix pencil (the form used); statements for the first Krylov stage
 
 The Krylov reduction of the paper places auxiliary `2`-dimensional pencils in Kronecker canonical form over `F̄`
-[Gan59, Ch. XII]. Only the following consequence of that theorem is used, and it is taken as a named premise: after
+[Gan59, Ch. XII]. Only the following consequence of that theorem is used (`H_KCF`, proved in `KDV.KCFMain`): after
 row and column operations, a pencil `x M₁ + y M₂` is block diagonal, with a part that is injective at some point
 `(x₀, y₀)` (the regular and left-singular blocks) and a part that is a direct sum of right-singular blocks
 `L_ε(x, y)` (`ε ≥ 1`: `x` on the diagonal, `y` on the superdiagonal, size `ε × (ε + 1)`) together with zero rows and
@@ -24,7 +24,7 @@ def LBx (ε : ℕ) {K : Type} [Field K] : Matrix (Fin ε) (Fin (ε + 1)) K :=
 def LBy (ε : ℕ) {K : Type} [Field K] : Matrix (Fin ε) (Fin (ε + 1)) K :=
   fun i j => if j.val = i.val + 1 then 1 else 0
 
-/-- The consequence of the **Kronecker canonical form** [Gan59, Ch. XII] used here (named premise): for matrices
+/-- The consequence of the **Kronecker canonical form** [Gan59, Ch. XII] used here (proved as `KDV.kcf`): for matrices
 `M₁, M₂` over an algebraically closed field there are invertible `U`, `V`, a splitting of the rows as
 `Fin a ⊕ ((Σ i, Fin (ε i)) ⊕ Fin z_r)` and of the columns as `Fin b ⊕ ((Σ i, Fin (ε i + 1)) ⊕ Fin z₀)` (`ε i ≥ 1`)
 such that `U Mⱼ V` (`j = 1, 2`) is block diagonal with blocks `Aⱼ` (the injective part: `x₀ A₁ + y₀ A₂` has rank
