@@ -3,13 +3,18 @@
 **License:** Apache-2.0 (see `LICENSE`).
 
 This folder contains a Lean 4 formalization of results of the paper above (Tejasvi Singh Tomar, 2026; Zenodo
-10.5281/zenodo.25482901; aiXiv 2612.08208): thirty-eight Lean theorems covering Theorems 1.1, 1.2, 1.3 and 1.4 of the
-paper (Theorem 1.1 in full, including the comparison with `M(r)` in part (2)), Lemma 2.1, Lemma 2.2 (including the block
-normal forms of parts (1) and (3)) and Lemma 2.3 in the form in which the proofs use them, Proposition 3.1, the
-reduction of the singular part of a matrix pencil (the consequence of the Kronecker canonical form that the paper uses),
-Theorem 1.4 of [Tom26c] in full, and Theorem 1.1 of [Tom26d] in full. Every proof uses **no extra axiom**, no `sorry`,
-no `axiom`, and no `native_decide` — depending only on `propext`, `Classical.choice`, and `Quot.sound` — and **no
-theorem rests on a named premise**.
+10.5281/zenodo.25482901; aiXiv 2612.08208): forty-three Lean theorems covering Theorems 1.1, 1.2, 1.3 and 1.4 of the
+paper (Theorem 1.1 in full, including the comparison with `M(r)` in part (2)), Lemma 2.1, Lemmas 2.2 and 2.3 (including
+the block normal forms displayed in them, in the generality of the paper), Proposition 3.1, the reduction of the
+singular part of a matrix pencil (the consequence of the Kronecker canonical form that the paper uses), Theorem 1.4 of
+[Tom26c] in full, and Theorem 1.1 of [Tom26d] in full. Every proof uses **no extra axiom**, no `sorry`, no `axiom`, and
+no `native_decide` — depending only on `propext`, `Classical.choice`, and `Quot.sound` — and **no theorem rests on a
+named premise**.
+
+**Changes from version 4:** added are the block normal form displayed in Lemma 2.3, with its part (1) and its assertion
+`r′_R ≥ 1` (`KDV.lem23_normal_form`, `KDV.lem23_rR_pos`), and the normal forms of Lemmas 2.2 and 2.3 for every spanning
+triple, that is, also when `dim Q(L) ≤ 2` or `dim R_{2,bot} ≤ 2` (`KDV.lem22_normal_form_gen`, `KDV.lem22_row_form_gen`,
+`KDV.lem23_normal_form_gen`).
 
 **Changes from version 3:** Theorem 1.1(2) is now formalized in full: the rank `r = 9` (`M_{F,4}(9) = 13`, by the case
 analysis of the proof) and the comparison with the unconstrained maximum `M(r)` (`KDV.mr_comparison`, with explicit
@@ -68,7 +73,15 @@ The formalized results are:
   displayed form with `Q₁₂ = (t I + P* | Q*_Q; (⊕L_ε | 0) | 0)`, `crk(Q₁₂) = s*`, `crk(Q*_Q) = r_{Q_Q}`,
   `(⊕L_ε | 0) Q*_Q = 0` and `q* = r_Q − s*` (`KDV.lem22_normal_form`), and `R` to the row form with zero lower-left
   block, `R_{2,bot} Q₂₁ = 0` and `k_t = crk(R₁) = d_col(R₁) = ncrk(R₁) ≤ r₁*` (`KDV.lem22_row_form`); the paper's other
-  standing hypotheses are not needed;
+  standing hypotheses are not needed; the same holds for every spanning triple, without the independence hypothesis
+  (`KDV.lem22_normal_form_gen`, `KDV.lem22_row_form_gen`);
+- **Lemma 2.3**, the block normal form: in the coordinates of a normal form of Lemma 2.2(1) and the row form of Lemma
+  2.2(3), invertible operations bring the second stage to the displayed form
+  `W₂ R_{2,bot} U⁻¹ = (R_{2a,bot,1} R_{2b,bot,1}; 0 R_{2b,bot,2})` with `R_{2b,bot,2}ᵀ` in the form of Lemma 2.2(1) and
+  `q′* + s′_R = r′_R`, together with part (1): `Q_{2b,1} W′ = (Q_{2b,1L} | 0)`,
+  `k′_R = crk(Q_{2b,1}) = d_row(Q_{2b,1}) = ncrk(Q_{2b,1}) ≤ min(r′_{1R}, q*_Q)` and `R_{2a,bot,1} Q_{2a,1R} = 0`
+  (`KDV.lem23_normal_form`; for every spanning triple, `KDV.lem23_normal_form_gen`); and `r′_R ≥ 1` when `N > r/2`
+  (`KDV.lem23_rR_pos`);
 - **[Tom26c, Theorem 1.4]**, all four parts: (1) `ncrk = crk` in dimension `≤ 2` and `α_F(1) = α_F(2) = 1`;
   (2) `ncrk ≤ ⌊3r/2⌋` in dimension `≤ 3`, exact for every `r`, and `α_F(3) = 3/2`; (3) the `3`-dimensional
   column-span inequality `d_col(Q), d_row(Q) ≤ 3(2 crk(Q) − ncrk(Q))` over an algebraically closed field, and its
@@ -80,11 +93,11 @@ The formalized results are:
   `2 − 1/⌈m/2⌉ ≤ α_F(m) ≤ 2 − 34/(97 · 2^{m−4})` for `m ≥ 4`; `M_{F,4}(r) = ⌊3r/2⌋` for `r ≤ 8`, `M_{F,4}(11) ≤ 17` and
   `M_{F,4}(12) ≤ 19`, with the comparison `M(12) ≥ 20` (`KDV.mf_lower`).
 
-Not formalized are the block normal form displayed in Lemma 2.3 (including the matrix form of its part (1)) and its
-assertion `r′_R ≥ 1`, the normal form of Lemma 2.2(1) when `dim Q(L) ≤ 2` (the lemma states parts (1) and (2) for every
-standalone space of dimension `≤ 3`; part (2) is formalized in that generality), and the matrix-level intermediate
-quantities in the proof of Lemma 2.3(2)–(5) (their integer consequences are formalized). The full inventory is
-**`FORMALIZATION.md`**.
+Not formalized are the matrix-level assertions of Lemma 2.2(3) about the residual matrix `ℳ = (P₂₁ Q₂₁; R₁ 0)` (its
+`crk` and `d_col` bounds) with its intermediate bounds `2N ≤ 3 r_R − k_t` and `N ≤ k_t + r − p_Q^*`, and the
+matrix-level assertions of Lemma 2.3(2)–(5) about the auxiliary spaces `N_BIG` and `Ñ` (their dimension, `crk`, `ncrk`
+and span bounds) and the bounds on `d_row(R_{1,top})` and `d_col(Q_{2b,1L})`; their integer consequences are formalized.
+The full inventory is **`FORMALIZATION.md`**.
 
 The `lean/MLNC/` modules are the Lean record of [Tom26c] (MLNC Lean record, version 2, Zenodo
 10.5281/zenodo.25475235), included unchanged (byte-identical) under its Apache-2.0 license; they supply Lemma 3.1 of
@@ -140,11 +153,14 @@ The `lean/MLNC/` modules are the Lean record of [Tom26c] (MLNC Lean record, vers
   variables (additivity of `crk` and `ncrk`). `MrComp.lean`, `MrCompWire.lean`: the witnesses and the comparison.
 - `lean/KDV/SpecNF.lean`: the statements of the block normal forms of Lemma 2.2(1) and (3). `NF22A.lean`, `NF22B.lean`,
   `NF22C.lean`, `NF22D.lean`, `NF22E.lean`, `NF22F.lean`: their proofs.
+- `lean/KDV/SpecNFGen.lean`: Lemma 2.2(1) and (3) for every spanning triple. `NF22G1.lean`, `NF22G2.lean`,
+  `NF22G3.lean`, `NF22G4.lean`: their proofs. `lean/KDV/SpecNF23.lean`, `SpecNF23Gen.lean`: the statements of Lemma 2.3
+  (the block normal form, `r′_R ≥ 1`, and the version for every spanning triple). `NF23A.lean`, `NF23B.lean`,
+  `NF23C.lean`, `NF23D.lean`, `NF23G.lean`: their proofs.
 - `lean/KDV/SpecP4.lean`, `P4Thm11.lean`: [Tom26d, Theorem 1.1].
-- `lean/KDV/MainV.lean` (imported by root `lean/KDV.lean`): assembles thirty-five of the thirty-eight theorems; the
-  other three are `KDV.kcf_inf` and `KDV.kcf` (in `KCFMain.lean`) and Lemma 2.1 (`KDV.lem_residual`, in
-  `Residual.lean`).
-- `lean/audit/AxiomsKDV.lean`: `#print axioms` for all thirty-eight theorems, and checks that each theorem has exactly
+- `lean/KDV/MainV.lean` (imported by root `lean/KDV.lean`): assembles forty of the forty-three theorems; the other three
+  are `KDV.kcf_inf` and `KDV.kcf` (in `KCFMain.lean`) and Lemma 2.1 (`KDV.lem_residual`, in `Residual.lean`).
+- `lean/audit/AxiomsKDV.lean`: `#print axioms` for all forty-three theorems, and checks that each theorem has exactly
   the type of its statement, with no hypothesis.
 
 ## Build and verify

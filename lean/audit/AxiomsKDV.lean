@@ -42,6 +42,11 @@ import KDV
 #print axioms KDV.mr_comparison
 #print axioms KDV.lem22_normal_form
 #print axioms KDV.lem22_row_form
+#print axioms KDV.lem23_normal_form
+#print axioms KDV.lem23_rR_pos
+#print axioms KDV.lem22_normal_form_gen
+#print axioms KDV.lem22_row_form_gen
+#print axioms KDV.lem23_normal_form_gen
 
 example : KDV.stmt_lem_residual := KDV.lem_residual
 example : KDV.H_KCF' := KDV.kcf_inf
@@ -81,3 +86,8 @@ example : KDV.stmt_mf_lower := KDV.mf_lower
 example : KDV.stmt_mr_comparison := KDV.mr_comparison
 example : KDV.NF.stmt_lem22_normal_form := KDV.lem22_normal_form
 example : KDV.NF.stmt_lem22_row_form := KDV.lem22_row_form
+example : KDV.NF.stmt_lem23_normal_form := KDV.lem23_normal_form
+example : KDV.NF.stmt_lem23_rR_pos := KDV.lem23_rR_pos
+example : KDV.NF.stmt_lem22_normal_form_gen := KDV.lem22_normal_form_gen
+example : KDV.NF.stmt_lem22_row_form_gen := KDV.lem22_row_form_gen
+example : KDV.NF.stmt_lem23_normal_form_gen := KDV.lem23_normal_form_gen

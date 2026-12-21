@@ -58,19 +58,27 @@ the maximum over all fields and formats, so the comparison implies the one over 
 | Lemma 2.2(3), last assertion: `ncrk(L) ≤ (8/5) r` for `dim_F(L) ≤ 4`, every field | `stmt_eight_fifths` (`Spec4.lean`) | `KDV.eight_fifths` |
 | Lemma 2.2(1), the block normal form of `Q` (for every spanning triple with linearly independent `Q`-parts and `rank Q(B₀) = crk Q(L) ≥ 1`) | `NF.stmt_lem22_normal_form` (`SpecNF.lean`) | `KDV.lem22_normal_form` |
 | Lemma 2.2(3), the row form of `R` (zero lower-left block, `R_{2,bot} Q₂₁ = 0`, `k_t = crk(R₁) = d_col(R₁) = ncrk(R₁) ≤ r₁*`) | `NF.stmt_lem22_row_form` (`SpecNF.lean`) | `KDV.lem22_row_form` |
+| Lemma 2.2(1) and (3) for every spanning triple (also `dim Q(L) ≤ 2`) | `NF.stmt_lem22_normal_form_gen`, `NF.stmt_lem22_row_form_gen` (`SpecNFGen.lean`) | `KDV.lem22_normal_form_gen`, `KDV.lem22_row_form_gen` |
+| Lemma 2.3, the block normal form of the second stage (`W₂ R_{2,bot} U⁻¹` block triangular with `R_{2b,bot,2}ᵀ` in the form of Lemma 2.2(1), `q′* + s′_R = r′_R`) and part (1) (`Q_{2b,1} W′ = (Q_{2b,1L} \| 0)`, `k′_R = crk = d_row = ncrk(Q_{2b,1}) ≤ min(r′_{1R}, q*_Q)`, `R_{2a,bot,1} Q_{2a,1R} = 0`), for independent `R_{2,bot}(B′_i)` | `NF.stmt_lem23_normal_form` (`SpecNF23.lean`) | `KDV.lem23_normal_form` |
+| Lemma 2.3, the same for every spanning triple (also `dim R_{2,bot} ≤ 2`) | `NF.stmt_lem23_normal_form_gen` (`SpecNF23Gen.lean`) | `KDV.lem23_normal_form_gen` |
+| Lemma 2.3, `r′_R ≥ 1` when `N > r/2` | `NF.stmt_lem23_rR_pos` (`SpecNF23.lean`) | `KDV.lem23_rR_pos` |
 | Lemmas 2.2(1)–(3), 2.3(2)–(3) for one stage: the terminal parameters `s, r₁, z₀, r_{Q_Q}`, the compression, `crk(Q₁₂) = s`, `k_t = d_col(R₁) = crk(R₁) ≤ r₁`, the `z₀`-elimination bound and the row-span bound | `stmt_stage` (`Spec6.lean`) | `KDV.krylov_stage` |
 | Lemmas 2.2(3) and 2.3(1)–(5) for the two-stage reduction: integer parameters satisfying inequalities (i)–(xvii) of the proof of Theorem 1.1(1) and (i), (ii), (xiii), (xiv) of the proof of Theorem 1.3(2), and `d_col(L) ≤ r + d_col(R)` | `stmt_krylov_params` (`Spec5.lean`) | `KDV.krylov_params` |
 
 Lemmas 2.2 and 2.3 are formalized in the form in which the proofs of Theorems 1.1(1) and 1.3(2) use them (the parameters
-and their inequalities). In addition, the block normal forms displayed in Lemma 2.2(1) and (3) are formalized
-(`KDV.lem22_normal_form`, `KDV.lem22_row_form`) under the paper's standing hypothesis `dim Q(L) = 3` and without its
-other standing hypotheses; the normal form of Lemma 2.2(1) when `dim Q(L) ≤ 2` (the lemma states parts (1) and (2) for
-every standalone space of dimension `≤ 3`; part (2) is formalized in that generality, `stmt_krylov_comp`), the block
-normal form displayed in Lemma 2.3 (including the matrix form of its part (1)) and its assertion `r′_R ≥ 1`, and the
-matrix-level intermediate quantities in the proof of Lemma 2.3(2)–(5) are not formalized. The bound
+and their inequalities). In addition, the block normal forms displayed in Lemmas 2.2 and 2.3 are formalized in the
+generality of the paper: Lemma 2.2(1) and (3) (`KDV.lem22_normal_form`, `KDV.lem22_row_form` under `dim Q(L) = 3`, and
+`KDV.lem22_normal_form_gen`, `KDV.lem22_row_form_gen` for every spanning triple, which covers the lemma's statement for
+standalone spaces of dimension `≤ 3`), the second-stage form of Lemma 2.3 with the matrix form of its part (1)
+(`KDV.lem23_normal_form`, and `KDV.lem23_normal_form_gen` including `dim R_{2,bot} ≤ 2`), and its assertion `r′_R ≥ 1`
+(`KDV.lem23_rR_pos`); the paper's other standing hypotheses are not needed. Not formalized are the matrix-level
+assertions of Lemma 2.3(2)–(5) about the auxiliary spaces `N_BIG` and `Ñ` and the bounds on `d_row(R_{1,top})` and
+`d_col(Q_{2b,1L})` (their integer consequences are part of `KrylovIneqs` and `stmt_krylov_params_ext`). The bound
 `r_{Q_Q} ≤ m₁^{(1)*} + z₀*` of Lemma 2.2(2) and the bound `2N ≤ 3(r − r_Q + k'_R − s'_R)` of Lemma 2.3(4) are part of
 `stmt_krylov_params_ext` (§3), used for Theorem 1.2; the intermediate bounds `2N ≤ 3 r_R − k_t` and
-`N ≤ k_t + r − p_Q^*` of Lemma 2.2(3), which the proofs of the theorems do not use, are not stated separately.
+`N ≤ k_t + r − p_Q^*` of Lemma 2.2(3), which the proofs of the theorems do not use, are not stated separately, and
+neither are the matrix-level assertions of Lemma 2.2(3) about the residual matrix `ℳ = (P₂₁ Q₂₁; R₁ 0)` (its `crk` and
+`d_col` bounds; their integer consequences are part of `KrylovIneqs`).
 
 The weighted sums of the proofs of Theorems 1.1(1), 1.3(2) and 1.4(1), with the paper's exact weights, are checked in
 `lean/KDV/LP.lean`.

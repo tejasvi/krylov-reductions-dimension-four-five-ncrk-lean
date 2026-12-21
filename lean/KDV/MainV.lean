@@ -30,6 +30,11 @@ import KDV.R9CompD
 import KDV.MrCompWire
 import KDV.NF22D
 import KDV.NF22F
+import KDV.NF23C
+import KDV.NF23D
+import KDV.NF23G
+import KDV.NF22G3
+import KDV.NF22G4
 
 /-!
 # The formalized results of the paper
@@ -162,5 +167,20 @@ theorem lem22_normal_form : NF.stmt_lem22_normal_form := NF22.lem22_normal_form
 
 /-- **Lemma 2.2(3)**, the row form of `R`. -/
 theorem lem22_row_form : NF.stmt_lem22_row_form := NF22.lem22_row_form
+
+/-- **Lemma 2.3**, the block normal form of the second stage, with part (1). -/
+theorem lem23_normal_form : NF.stmt_lem23_normal_form := NF.lem23_normal_form
+
+/-- **Lemma 2.3**, `r′_R ≥ 1` when `N > r/2`. -/
+theorem lem23_rR_pos : NF.stmt_lem23_rR_pos := NF.lem23_rR_pos
+
+/-- **Lemma 2.2(1)** for every spanning triple (`dim Q(L) ≤ 3`). -/
+theorem lem22_normal_form_gen : NF.stmt_lem22_normal_form_gen := NF22.lem22_normal_form_gen
+
+/-- **Lemma 2.2(3)** for every spanning triple. -/
+theorem lem22_row_form_gen : NF.stmt_lem22_row_form_gen := NF22.lem22_row_form_gen
+
+/-- **Lemma 2.3**, the block normal form and part (1), for every spanning triple (`dim R_{2,bot} ≤ 3`). -/
+theorem lem23_normal_form_gen : NF.stmt_lem23_normal_form_gen := NF.lem23_normal_form_gen
 
 end KDV
