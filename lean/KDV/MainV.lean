@@ -35,6 +35,19 @@ import KDV.NF23D
 import KDV.NF23G
 import KDV.NF22G3
 import KDV.NF22G4
+import KDV.L23MRes
+import KDV.L23MMain
+import KDV.L23BWrap
+import KDV.KryKB
+import KDV.P31NA
+import KDV.L21A
+import KDV.L21C
+import KDV.L23CB
+import KDV.L23CD
+import KDV.L23CE
+import KDV.L23C6E
+import KDV.P31DA
+import KDV.KryNFB
 
 /-!
 # The formalized results of the paper
@@ -182,5 +195,67 @@ theorem lem22_row_form_gen : NF.stmt_lem22_row_form_gen := NF22.lem22_row_form_g
 
 /-- **Lemma 2.3**, the block normal form and part (1), for every spanning triple (`dim R_{2,bot} ≤ 3`). -/
 theorem lem23_normal_form_gen : NF.stmt_lem23_normal_form_gen := NF.lem23_normal_form_gen
+
+/-- **Lemma 2.2(3)**, the residual matrix `ℳ = (P₂₁ Q₂₁; R₁ 0)`: its `crk` and `d_col` bounds, and
+`2N ≤ 3 r_R − k_t`, `N ≤ k_t + r − p_Q*`. -/
+theorem lem22_residual : NF.stmt_lem22_residual := NF.lem22_residual
+
+/-- **Lemma 2.3(4)–(5)**, the auxiliary spaces `𝒩_BIG` and `𝒩̃`: dimension, `ncrk`, `crk` and span bounds. -/
+theorem lem23_matrix : NF.stmt_lem23_matrix := NF.lem23_matrix
+
+/-- **Lemma 2.3(3)**, the bounds on `d_row(R_{1,top})` and `d_col(Q_{2b,1L})`. -/
+theorem lem23_span : NF.stmt_lem23_span := L23B.lem23_span
+
+/-- **Proposition 3.1**, the decomposition `P = D W₁ + A₁ R°` in the explicit coordinates of the two stages. -/
+theorem prop31_decomp : SyzGen.stmt_decomp_gen := SyzGen.decomp_gen_of ClaimAG.claimA_gen SyzGen.kernel_gen
+
+/-- **Proposition 3.1**, the decomposition for `L` itself: constant `W₁`, `A₁` with
+`Π T₂ P(B) E₁ = (Π T₂ Q(B) G₂) W₁ + A₁ (R(B) E₁)` (`P_{2b,1} = Q_{2b,1} W₁ + A₁ R₁`) for every `B ∈ L`. -/
+theorem prop31_decomp_L : SyzGen.stmt_prop31_decomp_L := SyzGen.prop31_decomp_L_of prop31_decomp dim2
+
+/-- **Lemma 2.2(2)**, the Krylov-space step: there is a terminal stacked pencil `M*` made solely of
+right-singular blocks `L_{ε_i}` and zero columns, with `dim ker(M*) = s* − r₁*` and `dim ker(M*) ≥ dim 𝒦 ≥ r_{Q_Q}`. -/
+theorem krylov_kernel : KryK.stmt_krylov_kernel := KryK.krylov_kernel
+
+/-- **Proposition 3.1**, the non-commutative rank of the reduced residual: `ncrk Ñ(L) = r_{1Q} + r_{1R}'`. -/
+theorem prop31_ncrk_eq : SyzGen.stmt_prop31_ncrk_eq := SyzGen.prop31_ncrk_eq_of prop31_decomp dim2
+
+/-- **Proposition 3.1**, the bound `ncrk(𝒩_BIG) ≤ a + r_{1Q} + r_{1R}'`. -/
+theorem prop31_nbig_le : SyzGen.stmt_prop31_nbig_le := SyzGen.prop31_nbig_le_of prop31_decomp dim2
+
+/-- **Lemma 2.1**, the residual submatrix `ℳ = (P₂₁ Q₂₁; R₁ 0)` for every admissible basis change putting `Q` into
+compressed form: `dim ℳ(L) ≤ m − 1`, `ncrk(ℳ) ≥ N`, `d^row(ℳ) ≥ d_R + p_Q − r` and
+`crk(ℳ) ≤ r − r_R − 2 r_Q + p_Q + 2 q_Q`. -/
+theorem lem21_residual_explicit : stmt_lem21_residual_explicit := L21.lem21_residual_explicit
+
+/-- **Lemma 2.1**, the consequence `N ≤ α_{F̄}(m − 1)(r − r_R − 2 r_Q + p_Q + 2 q_Q)` for every `(p_Q, q_Q)`-compression
+of `Q(L)`. -/
+theorem lem21_alpha_Q : stmt_lem21_alpha_Q := L21.lem21_alpha_Q
+
+/-- **Lemma 2.1**, the symmetric bound `N ≤ α_{F̄}(m − 1)(r − r_Q − 2 r_R + q_R + 2 p_R)` for every
+`(p_R, q_R)`-compression of `R(L)`. -/
+theorem lem21_alpha_R : stmt_lem21_alpha_R := L21.lem21_alpha_R
+
+/-- **Lemma 2.2(2)**, the block counts of the terminal pencil, for both stages: `r_{Q_Q} ≤ m₁^{(1)*} + z₀*` and
+`r_{R_R}' ≤ m_{1R}^{(1)'} + z_{0R}'`, for every normal form of Lemmas 2.2(1) and 2.3. -/
+theorem lem22_rQQ : NF.stmt_lem22_rQQ := NF.lem22_rQQ
+
+/-- **Lemmas 2.1 and 2.2(3)**, the residual matrix `ℳ = (P₂₁ Q₂₁; R₁ 0)` (`dim ℳ ≤ 3`, `ncrk(ℳ) ≥ N`) and the bounds
+`2N ≤ 3(r − r_R + k_t − s*) ≤ 3(r − r_R − (s* − r₁*))`, `3N + d_Q + 6r_R + 5s* − r₁* − 5k_t ≤ 6r` and
+`5N ≤ 3r + 3(r_Q − r_R)`, for every normal form and row form. -/
+theorem lem22_residual_ext : NF.stmt_lem22_residual_ext := NF.lem22_residual_ext
+
+/-- **Lemma 2.3**, preamble: `r_R' ≤ r_R − k_Q` for every normal form and row form. -/
+theorem lem23_rRp : NF.stmt_lem23_rRp := NF.lem23_rRp
+
+/-- **Lemma 2.3(2)**, the `z₀`-elimination bounds of both stages: `N ≤ r_Q + s_Q − z_{0Q} − k_Q` and
+`N − k_Q ≤ r_R' + s_R' − z_{0R}' − k_R'`, for every normal form of both stages. -/
+theorem lem23_z0 : NF.stmt_lem23_z0 := L23C6.lem23_z0
+
+/-- **Lemma 2.3(3)**, the third bound `d^col(R) ≤ 4k_Q + 4r_R' + 2s_R' − 3N`, for every normal form of both stages. -/
+theorem lem23_dcolR : NF.stmt_lem23_dcolR := NF.lem23_dcolR
+
+/-- **Lemma 2.3(4) and (5)**, the five consequences, for every normal form of both stages. -/
+theorem lem23_cons : NF.stmt_lem23_cons := NF.lem23_cons
 
 end KDV

@@ -47,6 +47,25 @@ import KDV
 #print axioms KDV.lem22_normal_form_gen
 #print axioms KDV.lem22_row_form_gen
 #print axioms KDV.lem23_normal_form_gen
+#print axioms KDV.lem22_residual
+#print axioms KDV.lem23_matrix
+#print axioms KDV.lem23_span
+#print axioms KDV.prop31_decomp
+#print axioms KDV.krylov_kernel
+#print axioms KDV.prop31_ncrk_eq
+#print axioms KDV.prop31_nbig_le
+#print axioms KDV.lem21_residual_explicit
+#print axioms KDV.lem21_alpha_Q
+#print axioms KDV.lem21_alpha_R
+#print axioms KDV.lem22_rQQ
+#print axioms KDV.lem22_residual_ext
+#print axioms KDV.lem23_rRp
+#print axioms KDV.lem23_dcolR
+#print axioms KDV.lem23_cons
+#print axioms KDV.lem23_z0
+#print axioms KDV.prop31_decomp_L
+#print axioms KDV.lem22_krylov_nf
+#print axioms KDV.lem23_krylov_nf
 
 example : KDV.stmt_lem_residual := KDV.lem_residual
 example : KDV.H_KCF' := KDV.kcf_inf
@@ -91,3 +110,22 @@ example : KDV.NF.stmt_lem23_rR_pos := KDV.lem23_rR_pos
 example : KDV.NF.stmt_lem22_normal_form_gen := KDV.lem22_normal_form_gen
 example : KDV.NF.stmt_lem22_row_form_gen := KDV.lem22_row_form_gen
 example : KDV.NF.stmt_lem23_normal_form_gen := KDV.lem23_normal_form_gen
+example : KDV.NF.stmt_lem22_residual := KDV.lem22_residual
+example : KDV.NF.stmt_lem23_matrix := KDV.lem23_matrix
+example : KDV.NF.stmt_lem23_span := KDV.lem23_span
+example : KDV.SyzGen.stmt_decomp_gen := KDV.prop31_decomp
+example : KDV.KryK.stmt_krylov_kernel := KDV.krylov_kernel
+example : KDV.SyzGen.stmt_prop31_ncrk_eq := KDV.prop31_ncrk_eq
+example : KDV.SyzGen.stmt_prop31_nbig_le := KDV.prop31_nbig_le
+example : KDV.stmt_lem21_residual_explicit := KDV.lem21_residual_explicit
+example : KDV.stmt_lem21_alpha_Q := KDV.lem21_alpha_Q
+example : KDV.stmt_lem21_alpha_R := KDV.lem21_alpha_R
+example : KDV.NF.stmt_lem22_rQQ := KDV.lem22_rQQ
+example : KDV.NF.stmt_lem22_residual_ext := KDV.lem22_residual_ext
+example : KDV.NF.stmt_lem23_rRp := KDV.lem23_rRp
+example : KDV.NF.stmt_lem23_dcolR := KDV.lem23_dcolR
+example : KDV.NF.stmt_lem23_cons := KDV.lem23_cons
+example : KDV.NF.stmt_lem23_z0 := KDV.lem23_z0
+example : KDV.SyzGen.stmt_prop31_decomp_L := KDV.prop31_decomp_L
+example : KDV.NF.stmt_lem22_krylov_nf := KDV.lem22_krylov_nf
+example : KDV.NF.stmt_lem23_krylov_nf := KDV.lem23_krylov_nf

@@ -38,7 +38,7 @@ def stmt_thm_alpha4_cons : Prop :=
   ∀ (F : Type) [Field F], 3 / 2 ≤ alphaF F 4 ∧ alphaF F 4 ≤ 259 / 162 ∧ ∀ t : ℕ, 1 ≤ t → MFm F 4 (5 * t) ≤ 8 * t - 1
 
 /-- **Theorem 1.1(2)**: `M_{F,4}(r) = ⌊3r/2⌋` for `r ∈ {0, …, 10} ∪ {12}`. (The comparison with `M(r)` in its last
-sentence is not stated.) -/
+sentence is `stmt_mr_comparison`, `SpecMr.lean`.) -/
 def stmt_thm_alpha4_exact : Prop :=
   ∀ (F : Type) [Field F] (r : ℕ), r ≤ 10 ∨ r = 12 → MFm F 4 r = 3 * r / 2
 
