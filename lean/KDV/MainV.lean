@@ -6,8 +6,18 @@ import KDV.Dim2
 import KDV.Span3
 import KDV.Spec7
 import KDV.Remark13
-import KDV.P3Thm14
-import KDV.SpecP3D
+import KDV.P3Sharp
+import KDV.ParamsExt
+import KDV.Syz
+import KDV.Prop31L
+import KDV.StageX
+import KDV.StageE4B
+import KDV.ClaimA
+import KDV.ClaimB
+import KDV.SyzDecomp
+import KDV.SyzKernel
+import KDV.Exact3
+import KDV.P4Thm11
 import KDV.KCFMain
 
 /-!
@@ -72,12 +82,39 @@ theorem thm_alpha5_cons : stmt_thm_alpha5_cons := thm_alpha5_cons_of thm_alpha5
 theorem p3_dim2 : stmt_p3_dim2 := P3.p3_dim2 kcf
 
 /-- [Tom26c, Theorem 1.4(2)] over every field: the upper bound and its exactness. -/
-theorem p3_dim3_full : stmt_p3_dim3_full := ⟨P3.p3_dim3 kcf, MLNC.thm_dim3_exact⟩
+theorem p3_dim3_full : stmt_p3_dim3_full := P3.p3_dim3_full kcf
 
-/-- [Tom26c, Theorem 1.4(3)]: the `3`-dimensional column-span inequality (its sharpness is not stated). -/
-theorem p3_span3 : stmt_p3_span3 := P3.p3_span3 kcf
+/-- [Tom26c, Theorem 1.4(3)]: the `3`-dimensional column-span inequality and its sharpness (column and row
+versions). -/
+theorem p3_span3_full : stmt_p3_span3_full := P3.p3_span3_full kcf
 
 /-- [Tom26c, Theorem 1.4(4)]. -/
 theorem p3_dim4 : stmt_p3_dim4 := P3.p3_dim4 kcf
+
+/-- **Proposition 3.1** (in the case used by Theorem 1.2: both Krylov stages consist of `L₁` blocks only, without
+zero columns, and `k_t = r₁ ≥ 1`): `N ≤ r − s_Q − s'_R`. -/
+theorem prop31 : Syz.stmt_prop31 := prop31_of (Syz.decomp_of ClaimA.claimA (Syz.kernel_of ClaimA.claimA ClaimB.claimB))
+
+/-- Lemmas 2.2 and 2.3 with the extra parameters used by the proof of Theorem 1.2. -/
+theorem krylov_params_ext : Syz.stmt_krylov_params_ext :=
+  ParamsExt.krylov_params_ext_of (stage_explicit_of dim2 kcf rqq_bound) prop31 dim2 span3
+
+/-- **Theorem 1.2**. -/
+theorem thm_syzygy : stmt_thm_syzygy := Syz.thm_syzygy_of krylov_params_ext
+
+/-- **Theorem 1.1(2)** at `r = 12`: `M_{F,4}(12) = 18`. -/
+theorem thm_alpha4_exact_12 : Syz.stmt_thm_alpha4_exact_12 := Syz.thm_alpha4_exact_12_of krylov_params_ext
+
+/-- **Theorem 1.1(2)** at every `r ∈ {0, …, 10} ∪ {12}` except `r = 9`. -/
+theorem thm_alpha4_exact_ne9 : stmt_thm_alpha4_exact_ne9 :=
+  Exact3.thm_alpha4_exact_ne9_of thm_alpha4 thm_syzygy thm_alpha4_exact_12
+
+
+/-- [Tom26d, Theorem 1.1(1)]: `ncrk ≤ (160/97) crk` in dimension `≤ 4` over every field, `3/2 ≤ α_F(4) ≤ 160/97`,
+and `2 − 1/⌈m/2⌉ ≤ α_F(m) ≤ 2 − 34/(97 · 2^{m−4})` for `m ≥ 4`; from Theorems 1.1(1) and 1.4 of the paper. -/
+theorem p4_thm11_1 : stmt_p4_thm11_1 := P4Thm11.p4_thm11_1_of thm_alpha4 thm_alpha5_cons
+
+/-- [Tom26d, Theorem 1.1(2)]: `M_{F,4}(r) = ⌊3r/2⌋` for `r ≤ 8`, `M_{F,4}(11) ≤ 17` and `M_{F,4}(12) ≤ 19`. -/
+theorem p4_thm11_2 : stmt_p4_thm11_2 := P4Thm11.p4_thm11_2_of thm_alpha4 thm_alpha4_exact_ne9
 
 end KDV

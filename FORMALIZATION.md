@@ -27,8 +27,10 @@ rank at some point (`stmt_kcf_gen`, the only step that uses that the field is in
 | Theorem 1.1(1): `ncrk_F(L) = ncrk(L) ≤ (259/162) r` for `dim_F(L) ≤ 4`, every field | `stmt_thm_alpha4` | `KDV.thm_alpha4` |
 | Theorem 1.1(1), consequences: `3/2 ≤ α_F(4) ≤ 259/162`, `M_{F,4}(5t) ≤ 8t − 1` (`t ≥ 1`) | `stmt_thm_alpha4_cons` | `KDV.thm_alpha4_cons` |
 | Theorem 1.1(2) at `r ≤ 6`, `r = 8`, `r = 10`: `M_{F,4}(r) = ⌊3r/2⌋` | `stmt_thm_alpha4_exact_part` (`Spec7.lean`) | `KDV.thm_alpha4_exact_part` |
-| Theorem 1.1(2) at `r ∈ {7, 9, 12}`; the comparison with `M(r)` | (`stmt_thm_alpha4_exact`, stated) | not formalized |
-| Theorem 1.2 (the three progressions) | (`stmt_thm_syzygy`, stated) | not formalized |
+| Theorem 1.1(2) at every listed `r` except `r = 9`, i.e. `r ≤ 8`, `r = 10`, `r = 12` | `stmt_thm_alpha4_exact_ne9` (`Spec9.lean`) | `KDV.thm_alpha4_exact_ne9` |
+| Theorem 1.1(2) at `r = 12`: `M_{F,4}(12) = 18` | `Syz.stmt_thm_alpha4_exact_12` (`SpecSyz.lean`) | `KDV.thm_alpha4_exact_12` |
+| Theorem 1.1(2) at `r = 9`; the comparison with `M(r)` | (`stmt_thm_alpha4_exact`, stated) | not formalized |
+| Theorem 1.2 (the three progressions) | `stmt_thm_syzygy` | `KDV.thm_syzygy` |
 | Theorem 1.3(1): `dim Q(L) ≤ 2` or `dim R(L) ≤ 2` implies `ncrk(L) ≤ (3/2) r` | `stmt_thm_4d_span1` | `KDV.thm_4d_span1` |
 | Theorem 1.3(2): `99 d_col(L) + 1782 N ≤ 1237 r`, `99 d_row(L) + 1782 N ≤ 1237 r` | `stmt_thm_4d_span2` | `KDV.thm_4d_span2` |
 | Theorem 1.3(2), remark: `d_col(L), d_row(L) ≤ (170/99) r` at `N = (97/162) r` | `stmt_thm_4d_span2_remark` (`Spec8.lean`) | `KDV.thm_4d_span2_remark` |
@@ -47,19 +49,24 @@ rank at some point (`stmt_kcf_gen`, the only step that uses that the field is in
 
 Lemmas 2.2 and 2.3 are formalized in the form in which the proofs of Theorems 1.1(1) and 1.3(2) use them (the
 parameters and their inequalities), not as the block-matrix normal forms displayed in their statements. The bound
-`r_{Q_Q} ≤ m₁^{(1)*} + z₀*` of Lemma 2.2(2), the intermediate bounds `2N ≤ 3 r_R − k_t`, `N ≤ k_t + r − p_Q^*` of
-Lemma 2.2(3) and `2N ≤ 3(r − r_Q + k'_R − s'_R)` of Lemma 2.3(4), which the proofs of the theorems do not use, are not
-stated separately.
+`r_{Q_Q} ≤ m₁^{(1)*} + z₀*` of Lemma 2.2(2) and the bound `2N ≤ 3(r − r_Q + k'_R − s'_R)` of Lemma 2.3(4) are part of
+`stmt_krylov_params_ext` (§3), used for Theorem 1.2; the intermediate bounds `2N ≤ 3 r_R − k_t` and
+`N ≤ k_t + r − p_Q^*` of Lemma 2.2(3), which the proofs of the theorems do not use, are not stated separately.
 
 The weighted sums of the proofs of Theorems 1.1(1), 1.3(2) and 1.4(1), with the paper's exact weights, are checked in
 `lean/KDV/LP.lean`.
 
 ## 3. Bilinear syzygies and small ranks
 
-| Paper | Status |
-|---|---|
-| Proposition 3.1 (bilinear syzygy lemma) | not formalized |
-| Theorem 1.2 and Theorem 1.1(2) at `r ∈ {7, 9, 12}` | not formalized |
+| Paper | Lean statement | Lean theorem |
+|---|---|---|
+| Proposition 3.1 (bilinear syzygy lemma) in the case used by the proof of Theorem 1.2 (both Krylov stages consist of blocks `L₁` only, no zero columns, `k = r₁ ≥ 1` on both stages): `N ≤ r − s_Q − s'_R` | `Syz.stmt_prop31` (`SpecSyz.lean`) | `KDV.prop31` |
+| Lemmas 2.2 and 2.3 with the additional parameters used by the proof of Theorem 1.2 (block counts, `r_{Q_Q} ≤ m₁⁽¹⁾ + z₀`, the bounds `2N ≤ 3(r − r_R + k_Q − s_Q)`, `2N ≤ 3(r − r_Q + k'_R − s'_R)`, `5N ≤ 3r ± 3(r_Q − r_R)`) | `Syz.stmt_krylov_params_ext` (`SpecSyz.lean`) | `KDV.krylov_params_ext` |
+| Proposition 3.1 outside that case | — | not formalized |
+
+The statement `stmt_prop31` is phrased for a matrix space `L` with the two compressions of the two-stage reduction and
+the explicit stage data (`StageExplicit`); it uses definitions from the proof modules (the residual coordinates
+`Residual.Coords`, `Stage1.Csp`, `Stage1.AdaptedC` and the pair spaces `Params.pr1`, `Params.pr2` of the two stages).
 
 ## 4. [Tom26c, Theorem 1.4]
 
@@ -67,15 +74,28 @@ The weighted sums of the proofs of Theorems 1.1(1), 1.3(2) and 1.4(1), with the 
 |---|---|---|
 | Theorem 1.4(1): `ncrk = crk` in dimension `≤ 2` over every field; `α_F(1) = α_F(2) = 1` | `stmt_p3_dim2` (`SpecP3.lean`) | `KDV.p3_dim2` |
 | — over an algebraically closed field (the form used by the paper) | `H_dim2` (`Spec3.lean`) | `KDV.dim2` |
-| Theorem 1.4(2): `ncrk ≤ ⌊3 crk/2⌋` in dimension `≤ 3` over every field, exact for every `r`; `α_F(3) = 3/2` | `stmt_p3_dim3_full` (`SpecP3D.lean`) | `KDV.p3_dim3_full` |
+| Theorem 1.4(2): `ncrk ≤ ⌊3 crk/2⌋` in dimension `≤ 3` over every field, exact for every `r`; `α_F(3) = 3/2` | `stmt_p3_dim3_full` (`SpecP3S.lean`) | `KDV.p3_dim3_full` |
 | — upper bound over an algebraically closed field | `stmt_dim3_ub` (`Spec3.lean`) | `KDV.dim3_ub` |
-| Theorem 1.4(3): `d_col, d_row ≤ 3(2 crk − ncrk)` in dimension `≤ 3`, over an algebraically closed field | `stmt_p3_span3` (`SpecP3.lean`) | `KDV.p3_span3` |
+| Theorem 1.4(3): `d_col, d_row ≤ 3(2 crk − ncrk)` in dimension `≤ 3`, over an algebraically closed field | `stmt_p3_span3` (`SpecP3.lean`), part of `stmt_p3_span3_full` | `KDV.p3_span3_full` (first component) |
 | — the same statement (the form used by the paper) | `H_span3` (`Spec3.lean`) | `KDV.span3` |
-| Theorem 1.4(3), sharpness clause | — | not formalized |
+| Theorem 1.4(3), sharpness clause (equality in every characteristic for `crk ∈ {1, 2, 3}`, with `ncrk > crk` for `crk ≥ 2`; column and row versions), and the bundle | `stmt_p3_span3_sharp`, `stmt_p3_span3_sharp_row`, `stmt_p3_span3_full` (`SpecP3S.lean`) | `KDV.p3_span3_full` |
 | Theorem 1.4(4): `α_F(4) ≤ 5/3`; `2 − 1/⌈m/2⌉ ≤ α_F(m) ≤ 2 − 1/(3·2^{m−4})` (`m ≥ 4`); `ncrk ≤ 9` at `crk = 6`, `dim ≤ 4` (exact); `X(2, 5)` | `stmt_p3_dim4` (`SpecP3.lean`) | `KDV.p3_dim4` |
 | Lemma 2.1 (field invariance), Lemma 3.1, Theorem 1.4(2) exactness, Theorem 1.1(2) rank values, and the bound `ncrk ≤ 2r − s_2(r)` (recalled in [Tom26c] from its predecessor) | included MLNC record (`lean/MLNC/`) | — |
 
+## 5. [Tom26d, Theorem 1.1]
+
+| [Tom26d] | Lean statement | Lean theorem |
+|---|---|---|
+| Theorem 1.1(1): `ncrk_F(L) = ncrk(L) ≤ (160/97) r` for `dim_F(L) ≤ 4`, every field; `3/2 ≤ α_F(4) ≤ 160/97`; `2 − 1/⌈m/2⌉ ≤ α_F(m) ≤ 2 − 34/(97·2^{m−4})` (`m ≥ 4`) | `stmt_p4_thm11_1` (`SpecP4.lean`) | `KDV.p4_thm11_1` |
+| Theorem 1.1(2): `M_{F,4}(r) = ⌊3r/2⌋` for `r ≤ 8`; `M_{F,4}(11) ≤ 17`; `M_{F,4}(12) ≤ 19` | `stmt_p4_thm11_2` (`SpecP4.lean`) | `KDV.p4_thm11_2` |
+| Theorem 1.1(2), the parenthetical comparison with the unconstrained lower bound `M(12) ≥ 20` | — | not formalized |
+
+Both follow from Theorems 1.1(1), 1.1(2) and 1.4 of the paper (`259/162 < 160/97`; `743/(3564 · 2^{m−5}) ≥
+34/(97 · 2^{m−4})`; `⌊259 · 11/162⌋ = 17`; `M_{F,4}(12) = 18`).
+
 ## References
 - [Gan59] F. R. Gantmacher, *The Theory of Matrices*, Vol. II, Chelsea, 1959.
+- [Tom26d] T. S. Tomar, *Improving the 5/3 Bound for 4-Dimensional Matrix Spaces, Rank-4 Rigidity, and Sharper
+  Finite-Field Multilinear Partition-Rank Bounds*, 2026, Zenodo 10.5281/zenodo.25468760.
 - [Tom26c] T. S. Tomar, *Super-Logarithmic Gaps for Non-Commutative Rank, Dimension-Dependent Bounds, and Tightness
   of the Multilinear Partition-Rank Constant 2^d*, 2026, Zenodo 10.5281/zenodo.25458155.

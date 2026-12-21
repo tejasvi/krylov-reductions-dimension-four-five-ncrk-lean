@@ -24,8 +24,15 @@ import KDV
 #print axioms KDV.thm_alpha5_cons
 #print axioms KDV.p3_dim2
 #print axioms KDV.p3_dim3_full
-#print axioms KDV.p3_span3
+#print axioms KDV.p3_span3_full
 #print axioms KDV.p3_dim4
+#print axioms KDV.prop31
+#print axioms KDV.krylov_params_ext
+#print axioms KDV.thm_syzygy
+#print axioms KDV.thm_alpha4_exact_12
+#print axioms KDV.thm_alpha4_exact_ne9
+#print axioms KDV.p4_thm11_1
+#print axioms KDV.p4_thm11_2
 
 example : KDV.stmt_lem_residual := KDV.lem_residual
 example : KDV.H_KCF' := KDV.kcf_inf
@@ -47,5 +54,12 @@ example : KDV.stmt_thm_alpha5 := KDV.thm_alpha5
 example : KDV.stmt_thm_alpha5_cons := KDV.thm_alpha5_cons
 example : KDV.stmt_p3_dim2 := KDV.p3_dim2
 example : KDV.stmt_p3_dim3_full := KDV.p3_dim3_full
-example : KDV.stmt_p3_span3 := KDV.p3_span3
+example : KDV.stmt_p3_span3_full := KDV.p3_span3_full
 example : KDV.stmt_p3_dim4 := KDV.p3_dim4
+example : KDV.Syz.stmt_prop31 := KDV.prop31
+example : KDV.Syz.stmt_krylov_params_ext := KDV.krylov_params_ext
+example : KDV.stmt_thm_syzygy := KDV.thm_syzygy
+example : KDV.Syz.stmt_thm_alpha4_exact_12 := KDV.thm_alpha4_exact_12
+example : KDV.stmt_thm_alpha4_exact_ne9 := KDV.thm_alpha4_exact_ne9
+example : KDV.stmt_p4_thm11_1 := KDV.p4_thm11_1
+example : KDV.stmt_p4_thm11_2 := KDV.p4_thm11_2

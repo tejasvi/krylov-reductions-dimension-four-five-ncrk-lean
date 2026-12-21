@@ -32,7 +32,7 @@ def stmt_p3_dim3 : Prop :=
 
 /-- **[Tom26c, Theorem 1.4(3)]**, the `3`-dimensional column-span inequality over `F̄`: this is exactly `H_span3`
 (`KDV.Spec3`): for `Q ⊆ Mat_{c×b}(K)`, `K` algebraically closed, `dim Q ≤ 3`, `r_Q = crk(Q)`,
-`d_Q ≤ 3(2 r_Q − ncrk(Q))` and `d_Q^{row} ≤ 3(2 r_Q − ncrk(Q))`. (Its sharpness is not stated.) -/
+`d_Q ≤ 3(2 r_Q − ncrk(Q))` and `d_Q^{row} ≤ 3(2 r_Q − ncrk(Q))`. (Its sharpness is stated in `KDV.SpecP3S`.) -/
 def stmt_p3_span3 : Prop := H_span3
 
 /-- **[Tom26c, Theorem 1.4(4)]**: over every field `F`, `α_F(4) ≤ 5/3`; for every `m ≥ 4`,

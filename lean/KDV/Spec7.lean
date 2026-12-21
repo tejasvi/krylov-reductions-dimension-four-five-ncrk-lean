@@ -3,8 +3,8 @@ import KDV.Spec
 /-!
 # Theorem 1.1(2) at the ranks that follow from Theorem 1.1(1)
 
-`M_{F,4}(r) = ⌊3r/2⌋` for `r ≤ 6`, `r = 8` and `r = 10`. (The remaining values `r ∈ {7, 9, 12}` of Theorem 1.1(2)
-are not formalized.)
+`M_{F,4}(r) = ⌊3r/2⌋` for `r ≤ 6`, `r = 8` and `r = 10`. (The values `r = 7` and `r = 12` follow from Theorem 1.2,
+`KDV.Spec9`; the value `r = 9` is not formalized.)
 -/
 
 namespace KDV
