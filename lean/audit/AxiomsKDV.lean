@@ -33,6 +33,15 @@ import KDV
 #print axioms KDV.thm_alpha4_exact_ne9
 #print axioms KDV.p4_thm11_1
 #print axioms KDV.p4_thm11_2
+#print axioms KDV.prop31_gen
+#print axioms KDV.krylov_params_ext_gen
+#print axioms KDV.thm_alpha4_exact
+#print axioms KDV.mf_bddAbove
+#print axioms KDV.witness_table
+#print axioms KDV.mf_lower
+#print axioms KDV.mr_comparison
+#print axioms KDV.lem22_normal_form
+#print axioms KDV.lem22_row_form
 
 example : KDV.stmt_lem_residual := KDV.lem_residual
 example : KDV.H_KCF' := KDV.kcf_inf
@@ -63,3 +72,12 @@ example : KDV.Syz.stmt_thm_alpha4_exact_12 := KDV.thm_alpha4_exact_12
 example : KDV.stmt_thm_alpha4_exact_ne9 := KDV.thm_alpha4_exact_ne9
 example : KDV.stmt_p4_thm11_1 := KDV.p4_thm11_1
 example : KDV.stmt_p4_thm11_2 := KDV.p4_thm11_2
+example : KDV.SyzGen.stmt_prop31_gen := KDV.prop31_gen
+example : KDV.SyzGen.stmt_krylov_params_ext_gen := KDV.krylov_params_ext_gen
+example : KDV.stmt_thm_alpha4_exact := KDV.thm_alpha4_exact
+example : KDV.stmt_mf_bddAbove := KDV.mf_bddAbove
+example : KDV.stmt_witness_table := KDV.witness_table
+example : KDV.stmt_mf_lower := KDV.mf_lower
+example : KDV.stmt_mr_comparison := KDV.mr_comparison
+example : KDV.NF.stmt_lem22_normal_form := KDV.lem22_normal_form
+example : KDV.NF.stmt_lem22_row_form := KDV.lem22_row_form

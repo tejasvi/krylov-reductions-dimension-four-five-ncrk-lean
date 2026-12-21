@@ -18,7 +18,18 @@ import KDV.SyzDecomp
 import KDV.SyzKernel
 import KDV.Exact3
 import KDV.P4Thm11
+import KDV.SyzGenWire
+import KDV.SyzDecompGen
+import KDV.SyzKernelGenFull
+import KDV.ClaimAG
 import KDV.KCFMain
+import KDV.R9Main
+import KDV.R9AlgD
+import KDV.R9Frame6
+import KDV.R9CompD
+import KDV.MrCompWire
+import KDV.NF22D
+import KDV.NF22F
 
 /-!
 # The formalized results of the paper
@@ -116,5 +127,40 @@ theorem p4_thm11_1 : stmt_p4_thm11_1 := P4Thm11.p4_thm11_1_of thm_alpha4 thm_alp
 
 /-- [Tom26d, Theorem 1.1(2)]: `M_{F,4}(r) = ⌊3r/2⌋` for `r ≤ 8`, `M_{F,4}(11) ≤ 17` and `M_{F,4}(12) ≤ 19`. -/
 theorem p4_thm11_2 : stmt_p4_thm11_2 := P4Thm11.p4_thm11_2_of thm_alpha4 thm_alpha4_exact_ne9
+
+/-- **Proposition 3.1** (the bilinear syzygy lemma) in the generality of the paper: both Krylov stages consist of
+right-singular blocks `L_{ε_i}` and zero columns, with `k_Q = r_{1Q}` and `k'_R = r'_{1R}`; then
+`N ≤ r − s_Q − s'_R`. -/
+theorem prop31_gen : SyzGen.stmt_prop31_gen :=
+  SyzGen.prop31_gen_of (SyzGen.decomp_gen_of ClaimAG.claimA_gen SyzGen.kernel_gen) dim2
+
+/-- Lemmas 2.2 and 2.3 with the extra parameters, in the generality of Proposition 3.1. -/
+theorem krylov_params_ext_gen : SyzGen.stmt_krylov_params_ext_gen :=
+  SyzGen.krylov_params_ext_gen_of_decomp (SyzGen.decomp_gen_of ClaimAG.claimA_gen SyzGen.kernel_gen) dim2 kcf span3
+
+/-- **Theorem 1.1(2)** in full: `M_{F,4}(r) = ⌊3r/2⌋` for `r ∈ {0, …, 10} ∪ {12}`, over every field. The rank `r = 9`
+is the case analysis of the proof (frame, branch certificates and four compressions of size `13`). -/
+theorem thm_alpha4_exact : stmt_thm_alpha4_exact :=
+  R9.thm_alpha4_exact_of_parts R9Alg.r9_branch R9.r9_frame R9Comp.r9_comp
+
+/-- `M(r)` (no bound on the dimension) is a maximum: the set of values is bounded. -/
+theorem mf_bddAbove : stmt_mf_bddAbove := MrComp.mf_bddAbove
+
+/-- Witnesses over every field: matrix spaces with `(crk, ncrk) = (6, 10), (7, 11), (8, 13), (9, 14), (10, 16),
+(12, 20)`. -/
+theorem witness_table : stmt_witness_table := MrComp.witness_table
+
+/-- Lower bounds `M(6) ≥ 10`, `M(7) ≥ 11`, `M(8) ≥ 13`, `M(9) ≥ 14`, `M(10) ≥ 16`, `M(12) ≥ 20`. -/
+theorem mf_lower : stmt_mf_lower := MrComp.mf_lower
+
+/-- **Theorem 1.1(2)**, the comparison: `M_{F,4}(r) < M(r)` for `r ∈ {6, 7, 8, 9, 10, 12}` and
+`M_{F,4}(12) ≤ M(12) − 2`. -/
+theorem mr_comparison : stmt_mr_comparison := MrComp.mr_comparison_of_exact thm_alpha4_exact
+
+/-- **Lemma 2.2(1)**, the block normal form of `Q`. -/
+theorem lem22_normal_form : NF.stmt_lem22_normal_form := NF22.lem22_normal_form
+
+/-- **Lemma 2.2(3)**, the row form of `R`. -/
+theorem lem22_row_form : NF.stmt_lem22_row_form := NF22.lem22_row_form
 
 end KDV
