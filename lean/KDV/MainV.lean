@@ -48,6 +48,7 @@ import KDV.L23CE
 import KDV.L23C6E
 import KDV.P31DA
 import KDV.KryNFB
+import KDV.P31NFD
 
 /-!
 # The formalized results of the paper
@@ -257,5 +258,10 @@ theorem lem23_dcolR : NF.stmt_lem23_dcolR := NF.lem23_dcolR
 
 /-- **Lemma 2.3(4) and (5)**, the five consequences, for every normal form of both stages. -/
 theorem lem23_cons : NF.stmt_lem23_cons := NF.lem23_cons
+
+/-- **Proposition 3.1** in the coordinates of the normal forms of Lemmas 2.2 and 2.3 (`k_Q = r_{1Q}`, `k′_R = r′_{1R}`):
+the decomposition `P_{2b,1} = Q_{2b,1L} W₁ + A₁ R_{1,top}` with constant `W₁`, `A₁`, `ncrk(Ñ) = k_Q + k′_R`, and
+`N ≤ ncrk(𝒩_BIG) ≤ a + r_{1Q} + r′_{1R} = r − s_Q − s′_R`. -/
+theorem prop31_nf : NF.stmt_prop31_nf := P31NF.prop31_nf_of prop31_decomp dim2
 
 end KDV

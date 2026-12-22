@@ -3,28 +3,32 @@
 **License:** Apache-2.0 (see `LICENSE`).
 
 This folder contains a Lean 4 formalization of results of the paper above (Tejasvi Singh Tomar, 2026; Zenodo
-10.5281/zenodo.25482901; aiXiv 2612.08208): sixty-two Lean theorems covering Theorems 1.1, 1.2, 1.3 and 1.4 of the
+10.5281/zenodo.25482901; aiXiv 2612.08208): sixty-three Lean theorems covering Theorems 1.1, 1.2, 1.3 and 1.4 of the
 paper (Theorem 1.1 in full, including the comparison with `M(r)` in part (2)), Lemmas 2.1, 2.2 and 2.3 and Proposition
-3.1 with all their assertions (one part in a different form, listed in `FORMALIZATION.md`, §6), the reduction of
-the singular part of a matrix pencil (the consequence of the Kronecker canonical form that the paper uses), Theorem
-1.4 of [Tom26c] in full, and Theorem 1.1 of [Tom26d] in full. Every proof uses **no extra axiom**, no `sorry`, no
-`axiom`, and no `native_decide` — depending only on `propext`, `Classical.choice`, and `Quot.sound` — and **no
-theorem rests on a named premise**.
+3.1 with all their assertions (see `FORMALIZATION.md`, §6), the reduction of the singular part of a matrix pencil (the
+consequence of the Kronecker canonical form that the paper uses), Theorem 1.4 of [Tom26c] in full, and Theorem 1.1 of
+[Tom26d] in full. Every proof uses **no extra axiom**, no `sorry`, no `axiom`, and no `native_decide` — depending only
+on `propext`, `Classical.choice`, and `Quot.sound` — and **no theorem rests on a named premise**.
+
+**Changes from version 6:** Proposition 3.1 is now also stated in the coordinates of the normal forms of Lemmas 2.2 and
+2.3, with the paper's blocks `Q_{2b,1L}` and `R_{1,top}`, for every normal form (`KDV.prop31_nf`), so that every
+assertion of Lemmas 2.2, 2.3 and Proposition 3.1 is stated in those coordinates; `FORMALIZATION.md`, §6 no longer lists
+an assertion stated in a different form.
 
 **Changes from version 5:** every assertion of Lemmas 2.1–2.3 and Proposition 3.1 is now stated (one part in a different
-form, see `FORMALIZATION.md`, §6). Added are: for Lemma 2.1, the four properties of the residual submatrix `(P₂₁ Q₂₁; R₁
-0)` itself, for every compression of `Q(L)`, and its two `α`-bounds (`KDV.lem21_residual_explicit`, `KDV.lem21_alpha_Q`,
-`KDV.lem21_alpha_R`); the Krylov-space step of Lemma 2.2(2) (`KDV.krylov_kernel`), and its chain `dim ker(M*) = s* − r₁*
-≥ dim 𝒦 ≥ r_{Q_Q}` for the terminal pencil of every normal form of Lemmas 2.2 and 2.3, for both stages, with `𝒦`
-computed in the normal-form coordinates (`KDV.lem22_krylov_nf`, `KDV.lem23_krylov_nf`); the matrix-level assertions of
-Lemma 2.2(3) for the residual matrix `ℳ = (P₂₁ Q₂₁; R₁ 0)` of the first stage (its `crk` and `d_col` bounds, and `2N ≤ 3
-r_R − k_t`, `N ≤ k_t + r − p_Q*`; `KDV.lem22_residual`) and of Lemma 2.3(3)–(5) (the bounds on `d_row(R_{1,top})` and
-`d_col(Q_{2b,1L})`, `KDV.lem23_span`; the auxiliary spaces `𝒩_BIG` and `𝒩̃`, `KDV.lem23_matrix`); the numerical
-assertions of Lemmas 2.2 and 2.3 for every normal form, previously stated only as the existence of integer parameters
-(`KDV.lem22_rQQ`, `KDV.lem22_residual_ext`, `KDV.lem23_rRp`, `KDV.lem23_z0`, `KDV.lem23_dcolR`, `KDV.lem23_cons`); and,
-for Proposition 3.1, the equality `ncrk(Ñ) = r_{1Q} + r′_{1R}` (`KDV.prop31_ncrk_eq`), the bound `ncrk(𝒩_BIG) ≤ a +
-r_{1Q} + r′_{1R}` (`KDV.prop31_nbig_le`), and the decomposition, for the explicit-coordinate matrices
-(`KDV.prop31_decomp`) and for `L` itself (`KDV.prop31_decomp_L`).
+form). Added are: for Lemma 2.1, the four properties of the residual submatrix `(P₂₁ Q₂₁; R₁ 0)` itself, for every
+compression of `Q(L)`, and its two `α`-bounds (`KDV.lem21_residual_explicit`, `KDV.lem21_alpha_Q`, `KDV.lem21_alpha_R`);
+the Krylov-space step of Lemma 2.2(2) (`KDV.krylov_kernel`), and its chain `dim ker(M*) = s* − r₁* ≥ dim 𝒦 ≥ r_{Q_Q}`
+for the terminal pencil of every normal form of Lemmas 2.2 and 2.3, for both stages, with `𝒦` computed in the
+normal-form coordinates (`KDV.lem22_krylov_nf`, `KDV.lem23_krylov_nf`); the matrix-level assertions of Lemma 2.2(3) for
+the residual matrix `ℳ = (P₂₁ Q₂₁; R₁ 0)` of the first stage (its `crk` and `d_col` bounds, and `2N ≤ 3 r_R − k_t`, `N ≤
+k_t + r − p_Q*`; `KDV.lem22_residual`) and of Lemma 2.3(3)–(5) (the bounds on `d_row(R_{1,top})` and `d_col(Q_{2b,1L})`,
+`KDV.lem23_span`; the auxiliary spaces `𝒩_BIG` and `𝒩̃`, `KDV.lem23_matrix`); the numerical assertions of Lemmas 2.2 and
+2.3 for every normal form, previously stated only as the existence of integer parameters (`KDV.lem22_rQQ`,
+`KDV.lem22_residual_ext`, `KDV.lem23_rRp`, `KDV.lem23_z0`, `KDV.lem23_dcolR`, `KDV.lem23_cons`); and, for Proposition
+3.1, the equality `ncrk(Ñ) = r_{1Q} + r′_{1R}` (`KDV.prop31_ncrk_eq`), the bound `ncrk(𝒩_BIG) ≤ a + r_{1Q} + r′_{1R}`
+(`KDV.prop31_nbig_le`), and the decomposition, for the explicit-coordinate matrices (`KDV.prop31_decomp`) and for `L`
+itself (`KDV.prop31_decomp_L`).
 
 **Changes from version 4:** added are the block normal form displayed in Lemma 2.3, with its part (1) and its assertion
 `r′_R ≥ 1` (`KDV.lem23_normal_form`, `KDV.lem23_rR_pos`), and the normal forms of Lemmas 2.2 and 2.3 for every spanning
@@ -120,6 +124,9 @@ The formalized results are:
 - **Proposition 3.1, the remaining assertions**, in the explicit coordinates of the two stages: `ncrk(Ñ) = r_{1Q} +
   r′_{1R}` (`KDV.prop31_ncrk_eq`), `ncrk(𝒩_BIG) ≤ a + r_{1Q} + r′_{1R}` (`KDV.prop31_nbig_le`), and the decomposition
   `P_{2b,1}(B) = Q_{2b,1}(B) W₁ + A₁ R₁(B)` for every `B ∈ L` with constant `W₁`, `A₁` (`KDV.prop31_decomp_L`);
+- **Proposition 3.1 in the coordinates of the normal forms** of Lemmas 2.2 and 2.3, for every normal form with `k_Q =
+  r_{1Q}` and `k′_R = r′_{1R}`: the decomposition `P_{2b,1} = Q_{2b,1L} W₁ + A₁ R_{1,top}` with constant `W₁`, `A₁`,
+  `ncrk(Ñ) = k_Q + k′_R`, and `N ≤ ncrk(𝒩_BIG) ≤ a + r_{1Q} + r′_{1R} = r − s_Q − s′_R` (`KDV.prop31_nf`);
 - **[Tom26c, Theorem 1.4]**, all four parts: (1) `ncrk = crk` in dimension `≤ 2` and `α_F(1) = α_F(2) = 1`;
   (2) `ncrk ≤ ⌊3r/2⌋` in dimension `≤ 3`, exact for every `r`, and `α_F(3) = 3/2`; (3) the `3`-dimensional
   column-span inequality `d_col(Q), d_row(Q) ≤ 3(2 crk(Q) − ncrk(Q))` over an algebraically closed field, and its
@@ -131,9 +138,9 @@ The formalized results are:
   `2 − 1/⌈m/2⌉ ≤ α_F(m) ≤ 2 − 34/(97 · 2^{m−4})` for `m ≥ 4`; `M_{F,4}(r) = ⌊3r/2⌋` for `r ≤ 8`, `M_{F,4}(11) ≤ 17` and
   `M_{F,4}(12) ≤ 19`, with the comparison `M(12) ≥ 20` (`KDV.mf_lower`).
 
-Theorems 1.1–1.4, Lemmas 2.1–2.3 and Proposition 3.1 are formalized with all their assertions. One part is stated in a
-different form: Proposition 3.1 is stated for the two Krylov stages in explicit terminal coordinates, not in the
-coordinates of the normal forms of Lemmas 2.2 and 2.3 (the passage between the two is not stated). Details are in
+Theorems 1.1–1.4, Lemmas 2.1–2.3 and Proposition 3.1 are formalized with all their assertions; those of Lemmas 2.2, 2.3
+and Proposition 3.1 are stated in the coordinates of the normal forms, for every normal form, and Proposition 3.1 is
+also stated in the explicit terminal coordinates used by the proof of Theorem 1.2. Details are in
 **`FORMALIZATION.md`**, §6.
 
 The `lean/MLNC/` modules are the Lean record of [Tom26c] (MLNC Lean record, version 2, Zenodo
@@ -205,12 +212,13 @@ The `lean/MLNC/` modules are the Lean record of [Tom26c] (MLNC Lean record, vers
   `L23C6A.lean`, `L23C6B.lean`, `L23C6C.lean`, `L23C6D.lean`, `L23C6E.lean`: their proofs.
 - `lean/KDV/SpecP31E.lean`, `SpecP31N.lean`, `SpecP31D.lean`: the statements of the equality `ncrk(Ñ) = r_{1Q} +
   r′_{1R}`, the bound on `ncrk(𝒩_BIG)` and the decomposition for `L` in Proposition 3.1. `P31EA.lean`, `P31EB.lean`,
-  `P31NA.lean`, `P31DA.lean`: their proofs.
+  `P31NA.lean`, `P31DA.lean`: their proofs. `SpecP31NF.lean`: the statement of Proposition 3.1 in the coordinates of the
+  normal forms. `P31NFA.lean`, `P31NFB.lean`, `P31NFC.lean`, `P31NFD.lean`: its proof.
 - `lean/KDV/SpecP4.lean`, `P4Thm11.lean`: [Tom26d, Theorem 1.1].
-- `lean/KDV/MainV.lean` (imported by root `lean/KDV.lean`): assembles fifty-seven of the sixty-two theorems; the other
+- `lean/KDV/MainV.lean` (imported by root `lean/KDV.lean`): assembles fifty-eight of the sixty-three theorems; the other
   five are `KDV.kcf_inf` and `KDV.kcf` (in `KCFMain.lean`), Lemma 2.1 (`KDV.lem_residual`, in `Residual.lean`), and
   `KDV.lem22_krylov_nf`, `KDV.lem23_krylov_nf` (in `KryNFA.lean`, `KryNFB.lean`, imported by `MainV.lean`).
-- `lean/audit/AxiomsKDV.lean`: `#print axioms` for all sixty-two theorems, and checks that each theorem has exactly
+- `lean/audit/AxiomsKDV.lean`: `#print axioms` for all sixty-three theorems, and checks that each theorem has exactly
   the type of its statement, with no hypothesis.
 
 ## Build and verify

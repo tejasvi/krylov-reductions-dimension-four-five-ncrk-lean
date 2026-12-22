@@ -112,6 +112,7 @@ The weighted sums of the proofs of Theorems 1.1(1), 1.3(2) and 1.4(1), with the 
 | Proposition 3.1, the decomposition for `L` itself: constant `W₁`, `A₁` with `P_{2b,1}(B) = Q_{2b,1}(B) W₁ + A₁ R₁(B)` for every `B ∈ L` (the full blocks `Π T₂ P E₁`, `Π T₂ Q G₂`, `R E₁` of `Ñ`; equivalent to the paper's form with `Q_{2b,1L}` and `R_{1,top}`), in the same generality | `SyzGen.stmt_prop31_decomp_L` (`SpecP31D.lean`) | `KDV.prop31_decomp_L` |
 | Proposition 3.1, the rank of the reduced residual: `ncrk(Ñ) = r_{1Q} + r′_{1R}` (`= k_Q + k′_R`), for every `Π` whose rows form a basis of `V₂`, in the same generality | `SyzGen.stmt_prop31_ncrk_eq` (`SpecP31E.lean`) | `KDV.prop31_ncrk_eq` |
 | Proposition 3.1, the bound `ncrk(𝒩_BIG) ≤ a + r_{1Q} + r′_{1R}` (`= r − s_Q − s′_R`), for every such `Π` and every `K_a` whose columns form a basis of `ker Π`, in the same generality | `SyzGen.stmt_prop31_nbig_le` (`SpecP31N.lean`) | `KDV.prop31_nbig_le` |
+| Proposition 3.1 in the coordinates of the normal forms of Lemmas 2.2 and 2.3 (`k_Q = r_{1Q}`, `k′_R = r′_{1R}`), for every normal form: the decomposition `P_{2b,1} = Q_{2b,1L} W₁ + A₁ R_{1,top}` with constant `W₁`, `A₁`, `ncrk(Ñ) = k_Q + k′_R`, and `N ≤ ncrk(𝒩_BIG) ≤ a + r_{1Q} + r′_{1R} = r − s_Q − s′_R` | `NF.stmt_prop31_nf` (`SpecP31NF.lean`) | `KDV.prop31_nf` |
 | Lemmas 2.2 and 2.3 with the additional parameters, in the same generality | `SyzGen.stmt_krylov_params_ext_gen` (`SpecSyzGen.lean`) | `KDV.krylov_params_ext_gen` |
 
 The statements `stmt_prop31` and `stmt_prop31_gen` are phrased for a matrix space `L` with the two compressions of the
@@ -122,7 +123,8 @@ paper's Lemma 2.3, under which Proposition 3.1 is applied. The decomposition of 
 for the blocks of `L`, and `KDV.prop31_decomp` for the explicit-coordinate matrices `Q°`, `R°`, `C°`, `D°`; the equality
 `ncrk(Ñ) = r_{1Q} + r′_{1R}` and the bound `ncrk(𝒩_BIG) ≤ a + r_{1Q} + r′_{1R}` are `KDV.prop31_ncrk_eq` and
 `KDV.prop31_nbig_le`, stated with the matrices `Ñ` and `𝒩_BIG` written in the explicit coordinates of the two stages
-(`ResTilde.resTF`, `SyzGen.NBigT`).
+(`ResTilde.resTF`, `SyzGen.NBigT`). The proposition is also stated in the coordinates of the normal forms of Lemmas 2.2
+and 2.3, with the paper's blocks `Q_{2b,1L}` and `R_{1,top}`, for every normal form (`KDV.prop31_nf`).
 
 ## 4. [Tom26c, Theorem 1.4]
 
@@ -149,17 +151,14 @@ for the blocks of `L`, and `KDV.prop31_decomp` for the explicit-coordinate matri
 Both follow from Theorems 1.1(1), 1.1(2) and 1.4 of the paper (`259/162 < 160/97`; `743/(3564 · 2^{m−5}) ≥
 34/(97 · 2^{m−4})`; `⌊259 · 11/162⌋ = 17`; `M_{F,4}(12) = 18`).
 
-## 6. Assertion stated in a different form
+## 6. Completeness
 
-Every assertion of Theorems 1.1–1.4, Lemmas 2.1–2.3 and Proposition 3.1 is stated in Lean, or is immediate from a stated
-form, from the definition of `ncrk` as an infimum over compressions, or from arithmetic (for example `N ≤ p_Q* + q_Q* =
-r_Q + r₁*`, `p_Q* + 2q_Q* = 2r_Q − dim ker(M*)`, `a + r_{1Q} + r′_{1R} = r − s_Q − s′_R`, and the listed values). One
-part is stated in a different form: Proposition 3.1 is stated for the two Krylov stages in explicit terminal coordinates
-(`StageExplicitGen`: blocks `L_{ε_i}`, zero columns, and the normalized `R_{1,top}` and `Q_{2b,1L}` with which the
-paper's proof begins), not in the coordinates of the normal forms of Lemmas 2.2 and 2.3 with `k_Q = r_{1Q}` and `k′_R =
-r′_{1R}`; the passage between the two is not stated. In particular `N ≤ ncrk(𝒩_BIG)` is stated in the normal-form
-coordinates (`KDV.lem23_matrix`) and `ncrk(𝒩_BIG) ≤ a + r_{1Q} + r′_{1R}` in the explicit ones (`KDV.prop31_nbig_le`);
-their combination `N ≤ r − s_Q − s′_R` is `KDV.prop31_gen`.
+Every assertion of Theorems 1.1–1.4, Lemmas 2.1–2.3 and Proposition 3.1 is stated in Lean (for Lemmas 2.2, 2.3 and
+Proposition 3.1, in the coordinates of the normal forms, for every normal form), or is immediate from a stated form,
+from the definition of `ncrk` as an infimum over compressions, or from arithmetic (for example `N ≤ p_Q* + q_Q* = r_Q +
+r₁*`, `p_Q* + 2q_Q* = 2r_Q − dim ker(M*)`, and the listed values). Proposition 3.1 is also stated in the explicit
+terminal coordinates used by the proof of Theorem 1.2 (`KDV.prop31_gen`, `KDV.prop31_decomp`, `KDV.prop31_decomp_L`,
+`KDV.prop31_ncrk_eq`, `KDV.prop31_nbig_le`).
 
 ## References
 - [Gan59] F. R. Gantmacher, *The Theory of Matrices*, Vol. II, Chelsea, 1959.

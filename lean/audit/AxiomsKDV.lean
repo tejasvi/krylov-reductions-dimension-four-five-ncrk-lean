@@ -66,6 +66,7 @@ import KDV
 #print axioms KDV.prop31_decomp_L
 #print axioms KDV.lem22_krylov_nf
 #print axioms KDV.lem23_krylov_nf
+#print axioms KDV.prop31_nf
 
 example : KDV.stmt_lem_residual := KDV.lem_residual
 example : KDV.H_KCF' := KDV.kcf_inf
@@ -129,3 +130,4 @@ example : KDV.NF.stmt_lem23_z0 := KDV.lem23_z0
 example : KDV.SyzGen.stmt_prop31_decomp_L := KDV.prop31_decomp_L
 example : KDV.NF.stmt_lem22_krylov_nf := KDV.lem22_krylov_nf
 example : KDV.NF.stmt_lem23_krylov_nf := KDV.lem23_krylov_nf
+example : KDV.NF.stmt_prop31_nf := KDV.prop31_nf
